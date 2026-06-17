@@ -1,15 +1,137 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html,body{
+html, body {
     height: 100%;
     width: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #1a9e8f;
 }
 
-#map{
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background-color: #1a9e8f;
+}
+
+.page-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    max-width: 750px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    background-color: #2c6e8a;
+    padding: 16px 24px;
+    border-radius: 6px;
+}
+
+.tracker-card {
+    display: flex;
+    gap: 24px;
+    background-color: #f0fafa;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    align-items: stretch;
+}
+
+/* LEFT PANEL */
+.info-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 240px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-group > label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2c6e8a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.sub-label {
+    font-size: 0.78rem;
+    color: #555;
+    margin-top: 8px;
+}
+
+.field-box {
+    background-color: #ffffff;
+    border: 1px solid #c8e6e0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #333;
+    min-height: 40px;
+    word-break: break-word;
+}
+
+#detect-btn {
+    margin-top: auto;
+    padding: 14px 20px;
+    background-color: #ffffff;
+    color: #1a9e8f;
+    border: 2px solid #1a9e8f;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#detect-btn:hover {
+    background-color: #1a9e8f;
+    color: #ffffff;
+}
+
+/* RIGHT PANEL: MAP */
+.map-panel {
+    flex: 1.2;
+    min-height: 340px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #c8e6e0;
+}
+
+#map {
     height: 100%;
     width: 100%;
+    min-height: 340px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .tracker-card {
+        flex-direction: column;
+    }
+    .map-panel, #map {
+        min-height: 260px;
+    }
+    .page-title {
+        font-size: 1rem;
+    }
 }

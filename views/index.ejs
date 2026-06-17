@@ -3,23 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real-Time Tracking App</title>
-
-    <!-- Your CSS -->
+    <title>Real-Time Location Tracker</title>
     <link rel="stylesheet" href="/css/style.css">
-
-    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-    <div id="map"></div>
+    <div class="page-wrapper">
 
-    <!-- Leaflet JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet-src.min.js" integrity="sha512-3/WyQrhTdqSVmSifQS62akgtNBhZha2lS44TnoN9Jk3J01FvsKK4suVmz6t5FtccGb5iJw58GoFhBjPE5EPc8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.socket.io/4.8.3/socket.io.min.js" integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0" crossorigin="anonymous"></script>
-<script src="/js/script.js"></script>
+        <h1 class="page-title">BUILD A REAL-TIME LOCATION DETECTOR/TRACKING APP WITH JAVASCRIPT</h1>
 
+        <div class="tracker-card">
+
+            <!-- LEFT PANEL -->
+            <div class="info-panel">
+
+                <div class="field-group">
+                    <label>Address</label>
+                    <div class="field-box" id="address">Fetching address...</div>
+                </div>
+
+                <div class="field-group">
+                    <label>DD (decimal degrees)</label>
+                    <label class="sub-label">Latitude</label>
+                    <div class="field-box" id="lat-display">--</div>
+                    <label class="sub-label">Longitude</label>
+                    <div class="field-box" id="lng-display">--</div>
+                </div>
+
+                <button id="detect-btn" onclick="detectLocation()">DETECT CURRENT LOCATION</button>
+
+            </div>
+
+            <!-- RIGHT PANEL: MAP -->
+            <div class="map-panel">
+                <div id="map"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet-src.min.js" integrity="sha512-3/WyQrhTdqSVmSifQS62akgtNBhZha2lS44TnoN9Jk3J01FvsKK4suVmz6t5FtccGb5iJw58GoFhBjPE5EPc8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.socket.io/4.8.3/socket.io.min.js" integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0" crossorigin="anonymous"></script>
+    <script src="/js/script.js"></script>
 
 </body>
 </html>
